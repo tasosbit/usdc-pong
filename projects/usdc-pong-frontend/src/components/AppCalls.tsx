@@ -1,10 +1,10 @@
+import { AlgorandClient } from '@algorandfoundation/algokit-utils'
+import { OnSchemaBreak, OnUpdate } from '@algorandfoundation/algokit-utils/types/app'
 import { useWallet } from '@txnlab/use-wallet-react'
 import { useSnackbar } from 'notistack'
 import { useState } from 'react'
 import { UsdcPongFactory } from '../contracts/UsdcPong'
-import { OnSchemaBreak, OnUpdate } from '@algorandfoundation/algokit-utils/types/app'
 import { getAlgodConfigFromViteEnvironment, getIndexerConfigFromViteEnvironment } from '../utils/network/getAlgoClientConfigs'
-import { AlgorandClient } from '@algorandfoundation/algokit-utils'
 
 interface AppCallsInterface {
   openModal: boolean
@@ -13,9 +13,12 @@ interface AppCallsInterface {
 
 const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
   const [loading, setLoading] = useState<boolean>(false)
-  const [contractInput, setContractInput] = useState<string>('')
   const { enqueueSnackbar } = useSnackbar()
   const { transactionSigner, activeAddress } = useWallet()
+  const [assetId, setAssetId] = useState<string>('')
+  const [amount, setAmount] = useState<string>('')
+
+  const ready = !!transactionSigner && !!activeAddress && !!assetId && !!amount
 
   const algodConfig = getAlgodConfigFromViteEnvironment()
   const indexerConfig = getIndexerConfigFromViteEnvironment()
@@ -54,7 +57,21 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
 
     const { appClient } = deployResult
 
-    const response = await appClient.send.hello({ args: { name: contractInput } }).catch((e: Error) => {
+    const assetIdBigint = BigInt(assetId)
+    const { assets } = await algorand.account.getInformation(appClient.appAddress)
+    const isOptedIn = assets?.some(({ assetId: aId }) => aId === assetIdBigint)
+
+    if (!isOptedIn) await appClient.send.optin({ args: { asset: assetIdBigint }, extraFee: (1000).microAlgo() })
+
+    const axfer = await algorand.createTransaction.assetTransfer({
+      sender: activeAddress!,
+      assetId: assetIdBigint,
+      receiver: appClient.appAddress,
+      amount: BigInt(amount),
+      extraFee: (1000).microAlgo(),
+    })
+
+    const response = await appClient.send.pong({ args: { axfer } }).catch((e: Error) => {
       enqueueSnackbar(`Error calling the contract: ${e.message}`, { variant: 'error' })
       setLoading(false)
       return undefined
@@ -75,19 +92,28 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
         <br />
         <input
           type="text"
-          placeholder="Provide input to hello function"
-          className="input input-bordered w-full"
-          value={contractInput}
+          placeholder="Asset ID"
+          className="input input-bordered w-full mb-2"
+          value={assetId}
           onChange={(e) => {
-            setContractInput(e.target.value)
+            setAssetId(e.target.value)
+          }}
+        />
+        <input
+          type="text"
+          placeholder="Amount"
+          className="input input-bordered w-full"
+          value={amount}
+          onChange={(e) => {
+            setAmount(e.target.value)
           }}
         />
         <div className="modal-action ">
           <button className="btn" onClick={() => setModalState(!openModal)}>
             Close
           </button>
-          <button className={`btn`} onClick={sendAppCall}>
-            {loading ? <span className="loading loading-spinner" /> : 'Send application call'}
+          <button className={`btn`} onClick={sendAppCall} disabled={!ready}>
+            {loading ? <span className="loading loading-spinner" /> : 'Round trip 1 USDC'}
           </button>
         </div>
       </form>

@@ -1,0 +1,185 @@
+#pragma version 11
+#pragma typetrack false
+
+// @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
+main:
+    intcblock 0 4 1
+    // smart_contracts/usdc_pong/contract.algo.ts:3
+    // export class UsdcPong extends Contract {
+    txn NumAppArgs
+    bz main_bare_routing@9
+    txn OnCompletion
+    !
+    assert // OnCompletion must be NoOp
+    txn ApplicationID
+    assert
+    pushbytess 0xab690b69 0xfc6db0b6 // method "optin(uint64)void", method "pong(axfer)void"
+    txna ApplicationArgs 0
+    match optin pong
+    err
+
+main_bare_routing@9:
+    // smart_contracts/usdc_pong/contract.algo.ts:3
+    // export class UsdcPong extends Contract {
+    intc_0 // NoOp
+    intc_1 // UpdateApplication
+    txn OnCompletion
+    match main___algots__.defaultCreate@10 main_updateApplication@11
+    err
+
+main_updateApplication@11:
+    // smart_contracts/usdc_pong/contract.algo.ts:4
+    // @baremethod({ allowActions: ['UpdateApplication'] })
+    txn ApplicationID
+    assert // can only call when not creating
+    // smart_contracts/usdc_pong/contract.algo.ts:6
+    // assert(Txn.sender === Global.creatorAddress)
+    txn Sender
+    global CreatorAddress
+    ==
+    // smart_contracts/usdc_pong/contract.algo.ts:4
+    // @baremethod({ allowActions: ['UpdateApplication'] })
+    return
+
+main___algots__.defaultCreate@10:
+    // smart_contracts/usdc_pong/contract.algo.ts:3
+    // export class UsdcPong extends Contract {
+    txn ApplicationID
+    !
+    assert // can only call when creating
+    intc_2 // 1
+    return
+
+
+// smart_contracts/usdc_pong/contract.algo.ts::UsdcPong.optin[routing]() -> void:
+optin:
+    // smart_contracts/usdc_pong/contract.algo.ts:9
+    // optin(asset: Asset) {
+    txna ApplicationArgs 1
+    dup
+    len
+    pushint 8 // 8
+    ==
+    assert // invalid number of bytes for arc4.uint64
+    btoi
+    // smart_contracts/usdc_pong/contract.algo.ts:10-17
+    // itxn
+    //   .assetTransfer({
+    //     xferAsset: asset,
+    //     assetReceiver: Global.currentApplicationAddress,
+    //     assetAmount: 0,
+    //     fee: 0,
+    //   })
+    //   .submit()
+    itxn_begin
+    // smart_contracts/usdc_pong/contract.algo.ts:13
+    // assetReceiver: Global.currentApplicationAddress,
+    global CurrentApplicationAddress
+    // smart_contracts/usdc_pong/contract.algo.ts:14
+    // assetAmount: 0,
+    intc_0 // 0
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    itxn_field XferAsset
+    // smart_contracts/usdc_pong/contract.algo.ts:10-16
+    // itxn
+    //   .assetTransfer({
+    //     xferAsset: asset,
+    //     assetReceiver: Global.currentApplicationAddress,
+    //     assetAmount: 0,
+    //     fee: 0,
+    //   })
+    intc_1 // 4
+    itxn_field TypeEnum
+    // smart_contracts/usdc_pong/contract.algo.ts:15
+    // fee: 0,
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/usdc_pong/contract.algo.ts:10-17
+    // itxn
+    //   .assetTransfer({
+    //     xferAsset: asset,
+    //     assetReceiver: Global.currentApplicationAddress,
+    //     assetAmount: 0,
+    //     fee: 0,
+    //   })
+    //   .submit()
+    itxn_submit
+    // smart_contracts/usdc_pong/contract.algo.ts:9
+    // optin(asset: Asset) {
+    intc_2 // 1
+    return
+
+
+// smart_contracts/usdc_pong/contract.algo.ts::UsdcPong.pong[routing]() -> void:
+pong:
+    // smart_contracts/usdc_pong/contract.algo.ts:20
+    // pong(axfer: gtxn.AssetTransferTxn) {
+    txn GroupIndex
+    intc_2 // 1
+    -
+    dup
+    gtxns TypeEnum
+    intc_1 // axfer
+    ==
+    assert // transaction type is axfer
+    // smart_contracts/usdc_pong/contract.algo.ts:21
+    // assert(axfer.assetReceiver === Global.currentApplicationAddress)
+    dup
+    gtxns AssetReceiver
+    global CurrentApplicationAddress
+    ==
+    assert
+    // smart_contracts/usdc_pong/contract.algo.ts:22-29
+    // itxn
+    //   .assetTransfer({
+    //     xferAsset: axfer.xferAsset,
+    //     assetReceiver: axfer.sender,
+    //     assetAmount: axfer.assetAmount,
+    //     fee: 0,
+    //   })
+    //   .submit()
+    itxn_begin
+    // smart_contracts/usdc_pong/contract.algo.ts:24
+    // xferAsset: axfer.xferAsset,
+    dup
+    gtxns XferAsset
+    // smart_contracts/usdc_pong/contract.algo.ts:25
+    // assetReceiver: axfer.sender,
+    dig 1
+    gtxns Sender
+    // smart_contracts/usdc_pong/contract.algo.ts:26
+    // assetAmount: axfer.assetAmount,
+    uncover 2
+    gtxns AssetAmount
+    itxn_field AssetAmount
+    itxn_field AssetReceiver
+    itxn_field XferAsset
+    // smart_contracts/usdc_pong/contract.algo.ts:22-28
+    // itxn
+    //   .assetTransfer({
+    //     xferAsset: axfer.xferAsset,
+    //     assetReceiver: axfer.sender,
+    //     assetAmount: axfer.assetAmount,
+    //     fee: 0,
+    //   })
+    intc_1 // 4
+    itxn_field TypeEnum
+    // smart_contracts/usdc_pong/contract.algo.ts:27
+    // fee: 0,
+    intc_0 // 0
+    itxn_field Fee
+    // smart_contracts/usdc_pong/contract.algo.ts:22-29
+    // itxn
+    //   .assetTransfer({
+    //     xferAsset: axfer.xferAsset,
+    //     assetReceiver: axfer.sender,
+    //     assetAmount: axfer.assetAmount,
+    //     fee: 0,
+    //   })
+    //   .submit()
+    itxn_submit
+    // smart_contracts/usdc_pong/contract.algo.ts:20
+    // pong(axfer: gtxn.AssetTransferTxn) {
+    intc_2 // 1
+    return

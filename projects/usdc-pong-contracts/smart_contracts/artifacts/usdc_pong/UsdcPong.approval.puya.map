@@ -1,0 +1,638 @@
+{
+  "version": 3,
+  "sources": [
+    "../../usdc_pong/contract.algo.ts"
+  ],
+  "mappings": ";;;;;;AAEA;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;AAAA;;;AAAA;;;;;;AAAA;AAAA;AAAA;AAAA;;AAAA;;;;;;AAAA;AACG;;AAAA;AAEQ;;AAAe;;AAAf;AAFR;AADH;;AAAA;AAAA;AAAA;AAAA;AAME;;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AACE;AAGmB;;AACF;;;;;;;AAJjB;;;AAKS;;;AALT;AADF;AAAA;AAWA;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AACS;AAAA;;AAAwB;;AAAxB;AAAP;AACA;AAEe;AAAA;;AACI;;AAAA;;AACF;;AAAA;;;;;;;;AAJjB;;;AAKS;;;AALT;AAFF;AAAA",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "@algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 0 4 1"
+    },
+    "6": {
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "8": {
+      "op": "bz main_bare_routing@9",
+      "stack_out": []
+    },
+    "11": {
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "13": {
+      "op": "!",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "14": {
+      "error": "OnCompletion must be NoOp",
+      "op": "assert // OnCompletion must be NoOp",
+      "stack_out": []
+    },
+    "15": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "17": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "18": {
+      "op": "pushbytess 0xab690b69 0xfc6db0b6 // method \"optin(uint64)void\", method \"pong(axfer)void\"",
+      "defined_out": [
+        "Method(optin(uint64)void)",
+        "Method(pong(axfer)void)"
+      ],
+      "stack_out": [
+        "Method(optin(uint64)void)",
+        "Method(pong(axfer)void)"
+      ]
+    },
+    "30": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(optin(uint64)void)",
+        "Method(pong(axfer)void)",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "Method(optin(uint64)void)",
+        "Method(pong(axfer)void)",
+        "tmp%6#0"
+      ]
+    },
+    "33": {
+      "op": "match optin pong",
+      "stack_out": []
+    },
+    "39": {
+      "op": "err"
+    },
+    "40": {
+      "block": "main_bare_routing@9",
+      "stack_in": [],
+      "op": "intc_0 // NoOp",
+      "defined_out": [
+        "NoOp"
+      ],
+      "stack_out": [
+        "NoOp"
+      ]
+    },
+    "41": {
+      "op": "intc_1 // UpdateApplication",
+      "defined_out": [
+        "NoOp",
+        "UpdateApplication"
+      ],
+      "stack_out": [
+        "NoOp",
+        "UpdateApplication"
+      ]
+    },
+    "42": {
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "NoOp",
+        "UpdateApplication",
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "NoOp",
+        "UpdateApplication",
+        "tmp%7#0"
+      ]
+    },
+    "44": {
+      "op": "match main___algots__.defaultCreate@10 main_updateApplication@11",
+      "stack_out": []
+    },
+    "50": {
+      "op": "err"
+    },
+    "51": {
+      "block": "main_updateApplication@11",
+      "stack_in": [],
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%10#0"
+      ],
+      "stack_out": [
+        "tmp%10#0"
+      ]
+    },
+    "53": {
+      "error": "can only call when not creating",
+      "op": "assert // can only call when not creating",
+      "stack_out": []
+    },
+    "54": {
+      "op": "txn Sender",
+      "defined_out": [
+        "tmp%0#2"
+      ],
+      "stack_out": [
+        "tmp%0#2"
+      ]
+    },
+    "56": {
+      "op": "global CreatorAddress",
+      "defined_out": [
+        "tmp%0#2",
+        "tmp%1#1"
+      ],
+      "stack_out": [
+        "tmp%0#2",
+        "tmp%1#1"
+      ]
+    },
+    "58": {
+      "op": "==",
+      "defined_out": [
+        "tmp%2#1"
+      ],
+      "stack_out": [
+        "tmp%2#1"
+      ]
+    },
+    "59": {
+      "op": "return",
+      "defined_out": [],
+      "stack_out": []
+    },
+    "60": {
+      "block": "main___algots__.defaultCreate@10",
+      "stack_in": [],
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "62": {
+      "op": "!",
+      "defined_out": [
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%9#0"
+      ]
+    },
+    "63": {
+      "error": "can only call when creating",
+      "op": "assert // can only call when creating",
+      "stack_out": []
+    },
+    "64": {
+      "op": "intc_2 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "65": {
+      "op": "return",
+      "stack_out": []
+    },
+    "66": {
+      "subroutine": "smart_contracts/usdc_pong/contract.algo.ts::UsdcPong.optin[routing]",
+      "params": {},
+      "block": "optin",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "69": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "70": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0"
+      ]
+    },
+    "71": {
+      "op": "pushint 8 // 8",
+      "defined_out": [
+        "8",
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "73": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "eq%0#0"
+      ]
+    },
+    "74": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "75": {
+      "op": "btoi",
+      "defined_out": [
+        "asset#0"
+      ],
+      "stack_out": [
+        "asset#0"
+      ]
+    },
+    "76": {
+      "op": "itxn_begin"
+    },
+    "77": {
+      "op": "global CurrentApplicationAddress",
+      "defined_out": [
+        "asset#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0"
+      ]
+    },
+    "79": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "asset#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0",
+        "0"
+      ]
+    },
+    "80": {
+      "op": "itxn_field AssetAmount",
+      "stack_out": [
+        "asset#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0"
+      ]
+    },
+    "82": {
+      "op": "itxn_field AssetReceiver",
+      "stack_out": [
+        "asset#0"
+      ]
+    },
+    "84": {
+      "op": "itxn_field XferAsset",
+      "stack_out": []
+    },
+    "86": {
+      "op": "intc_1 // 4",
+      "defined_out": [
+        "4"
+      ],
+      "stack_out": [
+        "4"
+      ]
+    },
+    "87": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": []
+    },
+    "89": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "0"
+      ]
+    },
+    "90": {
+      "op": "itxn_field Fee",
+      "stack_out": []
+    },
+    "92": {
+      "op": "itxn_submit"
+    },
+    "93": {
+      "op": "intc_2 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "94": {
+      "op": "return",
+      "stack_out": []
+    },
+    "95": {
+      "subroutine": "smart_contracts/usdc_pong/contract.algo.ts::UsdcPong.pong[routing]",
+      "params": {},
+      "block": "pong",
+      "stack_in": [],
+      "op": "txn GroupIndex",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "97": {
+      "op": "intc_2 // 1",
+      "defined_out": [
+        "1",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "1"
+      ]
+    },
+    "98": {
+      "op": "-",
+      "defined_out": [
+        "axfer#0"
+      ],
+      "stack_out": [
+        "axfer#0"
+      ]
+    },
+    "99": {
+      "op": "dup",
+      "defined_out": [
+        "axfer#0",
+        "axfer#0 (copy)"
+      ],
+      "stack_out": [
+        "axfer#0",
+        "axfer#0 (copy)"
+      ]
+    },
+    "100": {
+      "op": "gtxns TypeEnum",
+      "defined_out": [
+        "axfer#0",
+        "gtxn_type%0#0"
+      ],
+      "stack_out": [
+        "axfer#0",
+        "gtxn_type%0#0"
+      ]
+    },
+    "102": {
+      "op": "intc_1 // axfer",
+      "defined_out": [
+        "axfer",
+        "axfer#0",
+        "gtxn_type%0#0"
+      ],
+      "stack_out": [
+        "axfer#0",
+        "gtxn_type%0#0",
+        "axfer"
+      ]
+    },
+    "103": {
+      "op": "==",
+      "defined_out": [
+        "axfer#0",
+        "gtxn_type_matches%0#0"
+      ],
+      "stack_out": [
+        "axfer#0",
+        "gtxn_type_matches%0#0"
+      ]
+    },
+    "104": {
+      "error": "transaction type is axfer",
+      "op": "assert // transaction type is axfer",
+      "stack_out": [
+        "axfer#0"
+      ]
+    },
+    "105": {
+      "op": "dup",
+      "stack_out": [
+        "axfer#0",
+        "axfer#0 (copy)"
+      ]
+    },
+    "106": {
+      "op": "gtxns AssetReceiver",
+      "defined_out": [
+        "axfer#0",
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "axfer#0",
+        "tmp%0#1"
+      ]
+    },
+    "108": {
+      "op": "global CurrentApplicationAddress",
+      "defined_out": [
+        "axfer#0",
+        "tmp%0#1",
+        "tmp%1#0"
+      ],
+      "stack_out": [
+        "axfer#0",
+        "tmp%0#1",
+        "tmp%1#0"
+      ]
+    },
+    "110": {
+      "op": "==",
+      "defined_out": [
+        "axfer#0",
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "axfer#0",
+        "tmp%2#0"
+      ]
+    },
+    "111": {
+      "op": "assert",
+      "stack_out": [
+        "axfer#0"
+      ]
+    },
+    "112": {
+      "op": "itxn_begin"
+    },
+    "113": {
+      "op": "dup",
+      "stack_out": [
+        "axfer#0",
+        "axfer#0 (copy)"
+      ]
+    },
+    "114": {
+      "op": "gtxns XferAsset",
+      "defined_out": [
+        "axfer#0",
+        "inner_txn_params%0%%param_XferAsset_idx_0#0"
+      ],
+      "stack_out": [
+        "axfer#0",
+        "inner_txn_params%0%%param_XferAsset_idx_0#0"
+      ]
+    },
+    "116": {
+      "op": "dig 1",
+      "stack_out": [
+        "axfer#0",
+        "inner_txn_params%0%%param_XferAsset_idx_0#0",
+        "axfer#0 (copy)"
+      ]
+    },
+    "118": {
+      "op": "gtxns Sender",
+      "defined_out": [
+        "axfer#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0",
+        "inner_txn_params%0%%param_XferAsset_idx_0#0"
+      ],
+      "stack_out": [
+        "axfer#0",
+        "inner_txn_params%0%%param_XferAsset_idx_0#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0"
+      ]
+    },
+    "120": {
+      "op": "uncover 2",
+      "stack_out": [
+        "inner_txn_params%0%%param_XferAsset_idx_0#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0",
+        "axfer#0"
+      ]
+    },
+    "122": {
+      "op": "gtxns AssetAmount",
+      "defined_out": [
+        "inner_txn_params%0%%param_AssetAmount_idx_0#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0",
+        "inner_txn_params%0%%param_XferAsset_idx_0#0"
+      ],
+      "stack_out": [
+        "inner_txn_params%0%%param_XferAsset_idx_0#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0",
+        "inner_txn_params%0%%param_AssetAmount_idx_0#0"
+      ]
+    },
+    "124": {
+      "op": "itxn_field AssetAmount",
+      "stack_out": [
+        "inner_txn_params%0%%param_XferAsset_idx_0#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0"
+      ]
+    },
+    "126": {
+      "op": "itxn_field AssetReceiver",
+      "stack_out": [
+        "inner_txn_params%0%%param_XferAsset_idx_0#0"
+      ]
+    },
+    "128": {
+      "op": "itxn_field XferAsset",
+      "stack_out": []
+    },
+    "130": {
+      "op": "intc_1 // 4",
+      "defined_out": [
+        "4"
+      ],
+      "stack_out": [
+        "4"
+      ]
+    },
+    "131": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": []
+    },
+    "133": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0"
+      ],
+      "stack_out": [
+        "0"
+      ]
+    },
+    "134": {
+      "op": "itxn_field Fee",
+      "stack_out": []
+    },
+    "136": {
+      "op": "itxn_submit"
+    },
+    "137": {
+      "op": "intc_2 // 1",
+      "stack_out": [
+        "1"
+      ]
+    },
+    "138": {
+      "op": "return",
+      "stack_out": []
+    }
+  }
+}

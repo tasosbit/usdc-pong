@@ -1,6 +1,11 @@
-import { assert, Asset, Contract, Global, gtxn, itxn } from "@algorandfoundation/algorand-typescript";
+import { assert, Asset, baremethod, Contract, Global, gtxn, itxn, Txn } from '@algorandfoundation/algorand-typescript'
 
 export class UsdcPong extends Contract {
+  @baremethod({ allowActions: ['UpdateApplication'] })
+  updateApplication() {
+    assert(Txn.sender === Global.creatorAddress)
+  }
+
   optin(asset: Asset) {
     itxn
       .assetTransfer({
@@ -9,11 +14,11 @@ export class UsdcPong extends Contract {
         assetAmount: 0,
         fee: 0,
       })
-      .submit();
+      .submit()
   }
 
   pong(axfer: gtxn.AssetTransferTxn) {
-    assert(axfer.assetReceiver === Global.currentApplicationAddress);
+    assert(axfer.assetReceiver === Global.currentApplicationAddress)
     itxn
       .assetTransfer({
         xferAsset: axfer.xferAsset,
@@ -21,6 +26,6 @@ export class UsdcPong extends Contract {
         assetAmount: axfer.assetAmount,
         fee: 0,
       })
-      .submit();
+      .submit()
   }
 }
