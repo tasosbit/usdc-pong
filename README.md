@@ -1,5 +1,7 @@
 # usdc-pong
 
+Deployment: [usdc-pong.netlify.app](https://usdc-pong.netlify.app)
+
 This starter full stack project has been generated using AlgoKit. See below for default getting started instructions.
 
 ## Setup
