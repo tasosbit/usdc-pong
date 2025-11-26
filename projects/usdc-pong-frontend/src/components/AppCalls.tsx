@@ -15,8 +15,11 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
   const [loading, setLoading] = useState<boolean>(false)
   const { enqueueSnackbar } = useSnackbar()
   const { transactionSigner, activeAddress } = useWallet()
-  const [assetId, setAssetId] = useState<string>('')
+  const [assetId, setAssetId] = useState<string>('10458941')
   const [amount, setAmount] = useState<string>('')
+  const [lastStatus, setLastStatus] = useState<string>('')
+  const [lastTxId, setLastTxId] = useState<string>('')
+  const [lastError, setLastError] = useState<string>('')
 
   const ready = !!transactionSigner && !!activeAddress && !!assetId && !!amount
 
@@ -67,12 +70,14 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
       sender: activeAddress!,
       assetId: assetIdBigint,
       receiver: appClient.appAddress,
-      amount: BigInt(amount),
+      amount: BigInt(Math.floor(1e6 * parseFloat(amount))),
       extraFee: (1000).microAlgo(),
     })
 
     const response = await appClient.send.pong({ args: { axfer } }).catch((e: Error) => {
       enqueueSnackbar(`Error calling the contract: ${e.message}`, { variant: 'error' })
+      setLastError(e.message)
+      setLastStatus('Error')
       setLoading(false)
       return undefined
     })
@@ -81,15 +86,20 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
       return
     }
 
-    enqueueSnackbar(`Response from the contract: ${response.return}`, { variant: 'success' })
+    setLastError('')
+    setLastStatus('Completed')
+    setLastTxId(response?.txIds[1] ?? '')
+
+    enqueueSnackbar(`Transaction OK`, { variant: 'success' })
     setLoading(false)
   }
-
+  console.log({ lastError })
   return (
     <dialog id="appcalls_modal" className={`modal ${openModal ? 'modal-open' : ''} bg-slate-200`}>
       <form method="dialog" className="modal-box">
-        <h3 className="font-bold text-lg">Say hello to your Algorand smart contract</h3>
+        <h3 className="font-bold text-lg">USDC Pong Algorand smart contract</h3>
         <br />
+        <p className="w-full text-left">Asset ID</p>
         <input
           type="text"
           placeholder="Asset ID"
@@ -99,6 +109,7 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
             setAssetId(e.target.value)
           }}
         />
+        <p className="w-full text-left mt-2">Amount</p>
         <input
           type="text"
           placeholder="Amount"
@@ -113,9 +124,23 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
             Close
           </button>
           <button className={`btn`} onClick={sendAppCall} disabled={!ready}>
-            {loading ? <span className="loading loading-spinner" /> : 'Round trip 1 USDC'}
+            {loading ? <span className="loading loading-spinner" /> : 'Round trip USDC'}
           </button>
         </div>
+        {lastStatus && (
+          <div className="flex flex-col gap-2 mt-4">
+            <p className="text-left">Status: {lastStatus}</p>
+            {lastError && <p className="overflow-scroll text-left max-w-full">Error: {lastError}</p>}
+            {lastTxId && (
+              <p className="overflow-hidden text-left max-w-full">
+                Transaction&nbsp;ID:&nbsp;
+                <a target="_blank" className="text-primary underline" href={`https://lora.algokit.io/testnet/transaction/${lastTxId}`}>
+                  {lastTxId}
+                </a>
+              </p>
+            )}
+          </div>
+        )}
       </form>
     </dialog>
   )
