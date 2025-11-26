@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - '.vscode/**'
+      - '.idea/**'
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  usdc-pong-contracts-validate:
+    name: Run usdc-pong-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/usdc-pong-contracts-ci.yaml
+
+  usdc-pong-contracts-release:
+    name: Run usdc-pong-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/usdc-pong-contracts-cd.yaml
+    needs: usdc-pong-contracts-validate
+
+  usdc-pong-frontend-validate:
+    name: Run usdc-pong-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/usdc-pong-frontend-ci.yaml
+
+  usdc-pong-frontend-release:
+    name: Run usdc-pong-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/usdc-pong-frontend-cd.yaml
+    needs: usdc-pong-frontend-validate

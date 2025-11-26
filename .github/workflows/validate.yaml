@@ -1,0 +1,14 @@
+name: Pull Request validation
+
+on: [pull_request]
+
+
+jobs:
+  usdc-pong-contracts-ci:
+    name: Run usdc-pong-contracts validation
+    uses: ./.github/workflows/usdc-pong-contracts-ci.yaml
+
+  usdc-pong-frontend-ci:
+    name: Run usdc-pong-frontend validation
+    uses: ./.github/workflows/usdc-pong-frontend-ci.yaml
+
