@@ -20,6 +20,7 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
   const [lastStatus, setLastStatus] = useState<string>('')
   const [lastTxId, setLastTxId] = useState<string>('')
   const [lastError, setLastError] = useState<string>('')
+  const [explorerLink, setExplorerLink] = useState<string>('')
 
   const ready = !!transactionSigner && !!activeAddress && !!assetId && !!amount
 
@@ -71,10 +72,9 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
       assetId: assetIdBigint,
       receiver: appClient.appAddress,
       amount: BigInt(Math.floor(1e6 * parseFloat(amount))),
-      extraFee: (1000).microAlgo(),
     })
 
-    const response = await appClient.send.pong({ args: { axfer } }).catch((e: Error) => {
+    const response = await appClient.send.pong({ args: { axfer }, extraFee: (1000).microAlgo() }).catch((e: Error) => {
       enqueueSnackbar(`Error calling the contract: ${e.message}`, { variant: 'error' })
       setLastError(e.message)
       setLastStatus('Error')
@@ -89,6 +89,11 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
     setLastError('')
     setLastStatus('Completed')
     setLastTxId(response?.txIds[1] ?? '')
+    const {
+      groupId,
+      confirmations: [{ confirmedRound }],
+    } = response
+    setExplorerLink(`https://lora.algokit.io/testnet/block/${confirmedRound}/group/${encodeURIComponent(groupId!)}`)
 
     enqueueSnackbar(`Transaction OK`, { variant: 'success' })
     setLoading(false)
@@ -134,7 +139,7 @@ const AppCalls = ({ openModal, setModalState }: AppCallsInterface) => {
             {lastTxId && (
               <p className="overflow-hidden text-left max-w-full">
                 Transaction&nbsp;ID:&nbsp;
-                <a target="_blank" className="text-primary underline" href={`https://lora.algokit.io/testnet/transaction/${lastTxId}`}>
+                <a target="_blank" className="text-primary underline" href={explorerLink}>
                   {lastTxId}
                 </a>
               </p>
